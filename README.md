@@ -138,18 +138,16 @@ O único segredo do projeto é a credencial de deploy da Cloudflare, guardada co
    _Workers & Pages_ → _allansomensi_). Confira as páginas, o `/sitemap-index.xml`
    e o `/robots.txt`.
 
-### Ligar o domínio próprio (quando o workers.dev estiver validado)
+### Domínio e DNS
 
-Essa etapa é manual e muda o que está no ar.
+O DNS de `allansomensi.com.br` fica na Cloudflare (nameservers configurados no
+Registro.br). O domínio é ligado ao Worker pelo próprio deploy: ele está declarado em
+`routes` no `wrangler.jsonc`, e a Cloudflare cria o registro DNS e o certificado.
 
-1. Se o DNS de `allansomensi.com.br` ainda não está na Cloudflare: _Add a domain_ no
-   painel e troque os nameservers no Registro.br pelos que a Cloudflare indicar.
-2. Em _Workers & Pages_ → _allansomensi_ → _Settings_ → _Domains & Routes_ → _Add_ →
-   _Custom domain_: adicione `allansomensi.com.br` e, se quiser, `www.allansomensi.com.br`.
-   A Cloudflare cria os registros DNS e o certificado sozinha. Remova antes qualquer
-   registro A/CNAME antigo que aponte para a Vercel.
-3. Se usar o `www`, crie uma _Redirect Rule_ (`www` → domínio sem `www`, 301).
-4. Confirme que tudo funciona e só então desligue o projeto na Vercel.
+- **`www`**: registro `AAAA www → 100::` com proxy e uma _Redirect Rule_ da zona
+  (modelo _Redirect from WWW to root_) que manda `www` para o domínio raiz com 301.
+- **E-mail (Proton Mail)**: registros MX, SPF, DKIM (`protonmail*._domainkey`, sempre
+  _DNS only_) e DMARC. Não ative o proxy nesses registros.
 
 ## Segurança e cache
 

@@ -9,8 +9,9 @@
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page",
   },
-  // Publica em <name>.<subdominio>.workers.dev para validação.
-  // O domínio próprio é ligado depois, manualmente (ver README).
+  // Domínio próprio: o deploy cria o registro DNS e o certificado na Cloudflare.
+  // O www → domínio raiz é uma Redirect Rule da zona (ver README).
+  "routes": [{ "pattern": "allansomensi.com.br", "custom_domain": true }],
   "workers_dev": true,
   "preview_urls": true,
 }
