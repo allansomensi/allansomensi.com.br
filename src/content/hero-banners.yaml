@@ -1,0 +1,18 @@
+# Slides do carrossel da home, na ordem em que aparecem.
+# Imagens em 16:9 (o crop é feito antes de colocar no projeto).
+
+- id: aulas
+  title: Aulas de Guitarra e Violão
+  description: Evolua sua técnica, teoria e criatividade musical.
+  image: ../assets/images/hero/aulas.webp
+  alt: Imagem de fundo
+  buttonText: Saiba mais
+  link: /#aulas
+
+- id: loja
+  title: Loja Virtual
+  description: Backing Tracks, Presets e Tabs.
+  image: ../assets/images/hero/loja.webp
+  alt: Fundo azul
+  buttonText: Acessar loja
+  link: /loja

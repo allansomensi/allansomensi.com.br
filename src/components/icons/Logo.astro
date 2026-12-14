@@ -1,0 +1,19 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { LOGO_PATHS } from "./logo-paths";
+
+type Props = HTMLAttributes<"svg">;
+---
+
+<svg
+  viewBox="0 0 1482 1440"
+  fill="currentColor"
+  aria-hidden="true"
+  {...Astro.props}
+>
+  <g transform="translate(0,1440) scale(0.1,-0.1)">
+    {LOGO_PATHS.map((d) => (
+      <path d={d} />
+    ))}
+  </g>
+</svg>

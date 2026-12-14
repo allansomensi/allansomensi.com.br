@@ -1,0 +1,62 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import EmptyState from "@/components/store/EmptyState.astro";
+import Pagination from "@/components/store/Pagination.astro";
+import ProductGrid from "@/components/store/ProductGrid";
+import StorePageHeader from "@/components/store/StorePageHeader.astro";
+import SiteLayout from "@/layouts/SiteLayout.astro";
+import { getProducts, toProductCards } from "@/lib/products";
+import { PRODUCTS_PER_PAGE, categoryPages } from "@/lib/store";
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const paths = await Promise.all(
+    categoryPages.map(async (category) => {
+      const products = await getProducts(category.slug);
+      // Categoria vazia gera só a página 1, com o estado vazio.
+      return paginate(products, {
+        pageSize: PRODUCTS_PER_PAGE,
+        params: { category: category.param },
+        props: { category },
+      });
+    }),
+  );
+  return paths.flat();
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { page, category } = Astro.props;
+const products = await toProductCards(page.data);
+const title =
+  page.currentPage > 1
+    ? `${category.label} — página ${page.currentPage}`
+    : category.label;
+---
+
+<SiteLayout title={title} description={category.metaDescription}>
+  <StorePageHeader
+    active={category.href}
+    crumb={category.label}
+    description={category.headerDescription}
+  >
+    <Fragment slot="title">
+      {category.heading.lead}
+      <span class="accent">{category.heading.accent}</span>
+    </Fragment>
+  </StorePageHeader>
+
+  <div class="shell py-16 lg:py-20">
+    {products.length === 0 ? (
+      <EmptyState />
+    ) : (
+      <>
+        <ProductGrid client:visible products={products} />
+        <Pagination
+          currentPage={page.currentPage}
+          lastPage={page.lastPage}
+          basePath={category.href}
+        />
+      </>
+    )}
+  </div>
+</SiteLayout>

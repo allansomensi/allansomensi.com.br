@@ -1,0 +1,110 @@
+---
+import { ArrowUpRight, Mail, MessageCircle } from "@lucide/astro";
+import SocialIcon from "@/components/icons/SocialIcon.astro";
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+import { externalAttrs, site } from "@/lib/site";
+
+const CHANNELS = [
+  {
+    icon: "whatsapp",
+    label: "WhatsApp",
+    value: site.whatsapp.display,
+    href: site.whatsapp.href,
+  },
+  {
+    icon: "email",
+    label: "E-mail",
+    value: site.email,
+    href: `mailto:${site.email}`,
+  },
+  {
+    icon: "instagram",
+    label: "Instagram",
+    value: "@allansomensi",
+    href: site.socials.instagram,
+  },
+] as const;
+---
+
+<section id="contato" class="section-y w-full pt-0 lg:pt-0">
+  <div class="shell">
+    <div class="reveal sm:panel relative sm:overflow-hidden sm:p-10 lg:p-14">
+      <div class="relative grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-7">
+          <SectionHeading
+            index="05"
+            eyebrow="Contato"
+            description="Tem alguma dúvida? Manda uma mensagem."
+          >
+            <Fragment slot="title">
+              Fale <span class="accent">comigo</span>
+            </Fragment>
+          </SectionHeading>
+
+          <ul class="mt-10 grid grid-cols-1 gap-3">
+            {CHANNELS.map((channel) => (
+              <li>
+                <a
+                  href={channel.href}
+                  {...externalAttrs(channel.href)}
+                  class="group border-line hover:border-primary/40 flex items-center gap-3 rounded-2xl border bg-white/[0.02] p-3.5 transition-all duration-300 hover:bg-white/[0.04] sm:gap-4 sm:p-5"
+                >
+                  <span class="border-line-strong group-hover:border-primary/40 group-hover:bg-primary/15 group-hover:text-primary flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition-colors sm:h-11 sm:w-11">
+                    {channel.icon === "whatsapp" && (
+                      <MessageCircle class="h-[18px] w-[18px]" />
+                    )}
+                    {channel.icon === "email" && (
+                      <Mail class="h-[18px] w-[18px]" />
+                    )}
+                    {channel.icon === "instagram" && (
+                      <SocialIcon name="instagram" class="h-[18px] w-[18px]" />
+                    )}
+                  </span>
+                  <span class="min-w-0 flex-1">
+                    <span class="text-subtle block font-mono text-[0.65rem] tracking-[0.15em] uppercase">
+                      {channel.label}
+                    </span>
+                    <span class="group-hover:text-primary mt-0.5 block truncate font-medium transition-colors sm:text-lg">
+                      {channel.value}
+                    </span>
+                  </span>
+                  <ArrowUpRight class="text-subtle group-hover:text-primary hidden h-4 w-4 shrink-0 transition-all duration-300 group-hover:rotate-45 sm:block" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- QR code: só faz sentido em telas grandes, para abrir no celular -->
+        <div class="hidden lg:col-span-5 lg:flex lg:justify-end">
+          <a
+            href={site.whatsapp.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group border-line bg-surface-2 ease-out-expo flex flex-col items-center gap-5 rounded-3xl border p-6 transition-transform duration-500 hover:-rotate-1"
+          >
+            <span class="rounded-2xl bg-white p-4 shadow-2xl">
+              <img
+                src="/wa-qrcode.svg"
+                alt="QR code para abrir uma conversa no WhatsApp"
+                width="176"
+                height="176"
+                loading="lazy"
+                decoding="async"
+                class="h-44 w-44"
+              />
+            </span>
+            <span class="text-center">
+              <span class="block text-sm font-medium">
+                Escaneie com o celular
+              </span>
+              <span class="text-subtle block font-mono text-[0.65rem] tracking-[0.15em] uppercase">
+                para abrir o WhatsApp
+              </span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

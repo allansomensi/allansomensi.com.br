@@ -1,0 +1,57 @@
+---
+import { getCollection } from "astro:content";
+import About from "@/components/sections/About.astro";
+import Contact from "@/components/sections/Contact.astro";
+import Faq from "@/components/sections/Faq.astro";
+import {
+  HeroCarousel,
+  StaticHero,
+  type HeroSlide,
+} from "@/components/sections/Hero";
+import Lessons from "@/components/sections/Lessons.astro";
+import StoreCategories from "@/components/sections/StoreCategories.astro";
+import SiteLayout from "@/layouts/SiteLayout.astro";
+import { responsiveImage } from "@/lib/images";
+
+const banners = await getCollection("heroBanners");
+
+const slides: HeroSlide[] = await Promise.all(
+  banners.map(async ({ id, data: { image, alt, ...banner } }) => ({
+    id,
+    ...banner,
+    image: await responsiveImage(image, {
+      alt,
+      widths: [640, 828, 1080, 1280, 1600, 1920, 2400],
+      sizes: "100vw",
+      aspectRatio: 16 / 9,
+    }),
+  })),
+);
+
+const lcpImage = slides[0]?.image;
+---
+
+<SiteLayout>
+  {lcpImage && (
+    <link
+      slot="head"
+      rel="preload"
+      as="image"
+      type="image/avif"
+      imagesrcset={lcpImage.avifSrcSet}
+      imagesizes={lcpImage.sizes}
+      fetchpriority="high"
+    />
+  )}
+
+  {slides.length > 0 ? (
+    <HeroCarousel client:load slides={slides} />
+  ) : (
+    <StaticHero />
+  )}
+  <Lessons />
+  <StoreCategories />
+  <About />
+  <Faq />
+  <Contact />
+</SiteLayout>

@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { SOCIAL_PATHS, type SocialName } from "./social-paths";
+
+type Props = HTMLAttributes<"svg"> & { name: SocialName };
+
+const { name, ...attrs } = Astro.props;
+---
+
+<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...attrs}>
+  <path d={SOCIAL_PATHS[name]} />
+</svg>

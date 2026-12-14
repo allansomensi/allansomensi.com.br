@@ -1,0 +1,32 @@
+---
+import { PackageOpen } from "@lucide/astro";
+import SocialIcon from "@/components/icons/SocialIcon.astro";
+import ActionLink from "@/components/ui/ActionLink.astro";
+import { site } from "@/lib/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Ainda não tem produtos aqui",
+  description = "Siga no Instagram para saber quando sair algo novo.",
+} = Astro.props;
+---
+
+<div class="panel flex flex-col items-center gap-5 px-6 py-16 text-center">
+  <span class="border-line-strong text-primary flex h-14 w-14 items-center justify-center rounded-2xl border bg-white/4">
+    <PackageOpen class="h-6 w-6" />
+  </span>
+  <div>
+    <h2 class="text-xl font-semibold tracking-tight">{title}</h2>
+    <p class="text-muted-foreground mx-auto mt-2 max-w-md text-sm leading-relaxed">
+      {description}
+    </p>
+  </div>
+  <ActionLink href={site.socials.instagram} variant="secondary" size="sm">
+    <SocialIcon name="instagram" />
+    Seguir no Instagram
+  </ActionLink>
+</div>

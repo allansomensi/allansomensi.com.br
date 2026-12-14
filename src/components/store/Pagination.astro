@@ -1,0 +1,81 @@
+---
+import { ChevronLeft, ChevronRight } from "@lucide/astro";
+import { cn } from "@/lib/utils";
+
+interface Props {
+  currentPage: number;
+  lastPage: number;
+  basePath: string;
+}
+
+const { currentPage, lastPage, basePath } = Astro.props;
+
+const pageHref = (page: number) =>
+  page <= 1 ? basePath : `${basePath}/${page}`;
+const pages = Array.from({ length: lastPage }, (_, i) => i + 1);
+const linkBase =
+  "flex h-10 min-w-10 items-center justify-center rounded-full px-3 text-sm font-medium transition-colors";
+const enabledEdge =
+  "border-line-strong hover:border-primary/50 hover:text-primary gap-1 border";
+const disabledEdge = "border-line text-subtle gap-1 border opacity-50";
+---
+
+{lastPage > 1 && (
+  <nav
+    aria-label="Paginação"
+    class="mt-16 flex items-center justify-center gap-2"
+  >
+    {currentPage > 1 ? (
+      <a
+        href={pageHref(currentPage - 1)}
+        rel="prev"
+        class={cn(linkBase, enabledEdge, "pr-4")}
+        aria-label="Página anterior"
+      >
+        <ChevronLeft class="h-4 w-4" />
+        <span class="hidden sm:inline">Anterior</span>
+      </a>
+    ) : (
+      <span class={cn(linkBase, disabledEdge, "pr-4")} aria-hidden="true">
+        <ChevronLeft class="h-4 w-4" />
+        <span class="hidden sm:inline">Anterior</span>
+      </span>
+    )}
+
+    <ul class="flex items-center gap-1">
+      {pages.map((page) => (
+        <li>
+          <a
+            href={pageHref(page)}
+            aria-current={page === currentPage ? "page" : undefined}
+            class={cn(
+              linkBase,
+              page === currentPage
+                ? "bg-primary text-primary-foreground"
+                : "text-foreground/60 hover:text-foreground hover:bg-white/5",
+            )}
+          >
+            {page}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    {currentPage < lastPage ? (
+      <a
+        href={pageHref(currentPage + 1)}
+        rel="next"
+        class={cn(linkBase, enabledEdge, "pl-4")}
+        aria-label="Próxima página"
+      >
+        <span class="hidden sm:inline">Próxima</span>
+        <ChevronRight class="h-4 w-4" />
+      </a>
+    ) : (
+      <span class={cn(linkBase, disabledEdge, "pl-4")} aria-hidden="true">
+        <span class="hidden sm:inline">Próxima</span>
+        <ChevronRight class="h-4 w-4" />
+      </span>
+    )}
+  </nav>
+)}

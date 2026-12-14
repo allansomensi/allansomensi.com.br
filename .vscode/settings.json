@@ -1,13 +1,15 @@
 {
-  "typescript.tsdk": "node_modules\\typescript\\lib",
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "[astro]": {
+    "editor.defaultFormatter": "astro-build.astro-vscode"
+  },
+  "files.associations": {
+    "wrangler.jsonc": "jsonc"
+  },
   "material-icon-theme.folders.associations": {
     "loja": "store",
     "sections": "content",
-    "sanity": "api",
-    "schemaTypes": "context",
-    "(main)": "core",
-    "backing-tracks": "audio",
-    "tablaturas": "docs",
-    "presets": "controller"
+    "layouts": "layout"
   }
 }

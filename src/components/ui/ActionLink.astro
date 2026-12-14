@@ -1,0 +1,21 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { externalAttrs } from "@/lib/site";
+import { cn } from "@/lib/utils";
+import { actionVariants, type ActionVariantProps } from "@/lib/variants";
+
+type Props = Omit<HTMLAttributes<"a">, "href"> &
+  ActionVariantProps & { href: string };
+
+/** Link com aparência de botão. Links http(s) abrem em nova aba. */
+const { href, variant, size, class: className, ...attrs } = Astro.props;
+---
+
+<a
+  href={href}
+  {...externalAttrs(href)}
+  class={cn(actionVariants({ variant, size }), className)}
+  {...attrs}
+>
+  <slot />
+</a>

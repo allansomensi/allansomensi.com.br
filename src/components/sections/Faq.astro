@@ -1,0 +1,39 @@
+---
+import { ArrowUpRight, MessageCircle } from "@lucide/astro";
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+import { site } from "@/lib/site";
+import FaqAccordion from "./FaqAccordion";
+import { FAQ } from "./faq-data";
+---
+
+<section id="faq" class="section-y w-full">
+  <div class="shell grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+    <div class="reveal flex flex-col gap-10 lg:sticky lg:top-32 lg:col-span-5 lg:self-start">
+      <SectionHeading index="04" eyebrow="FAQ">
+        <Fragment slot="title">
+          Perguntas <span class="accent">frequentes</span>
+        </Fragment>
+      </SectionHeading>
+
+      <a
+        href={site.whatsapp.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="panel panel-interactive group flex items-center gap-4 p-5"
+      >
+        <span class="bg-primary/15 text-primary flex h-11 w-11 shrink-0 items-center justify-center rounded-xl">
+          <MessageCircle class="h-5 w-5" />
+        </span>
+        <span class="flex-1">
+          <span class="block text-sm font-semibold">Não achou sua dúvida?</span>
+          <span class="text-muted-foreground block text-sm">
+            Me chama no WhatsApp.
+          </span>
+        </span>
+        <ArrowUpRight class="text-subtle group-hover:text-primary h-4 w-4 transition-all group-hover:rotate-45" />
+      </a>
+    </div>
+
+    <FaqAccordion client:visible={{ rootMargin: "200px" }} items={FAQ} />
+  </div>
+</section>

@@ -1,10 +1,9 @@
 {
   "recommendations": [
-    "ms-vscode.vscode-typescript-next",
-    "vivaxy.vscode-conventional-commits",
-    "dbaeumer.vscode-eslint",
+    "astro-build.astro-vscode",
     "esbenp.prettier-vscode",
     "bradlc.vscode-tailwindcss",
+    "vivaxy.vscode-conventional-commits",
     "PKief.material-icon-theme"
   ]
 }

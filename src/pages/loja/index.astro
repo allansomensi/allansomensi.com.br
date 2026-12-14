@@ -1,0 +1,53 @@
+---
+import EmptyState from "@/components/store/EmptyState.astro";
+import ProductSection from "@/components/store/ProductSection.astro";
+import StorePageHeader from "@/components/store/StorePageHeader.astro";
+import SiteLayout from "@/layouts/SiteLayout.astro";
+import { getProducts, toProductCards } from "@/lib/products";
+import { storeCategories } from "@/lib/site";
+
+/** Quantos produtos de cada categoria aparecem na página inicial da loja. */
+const PREVIEW_COUNT = 3;
+
+const sections = await Promise.all(
+  storeCategories.map(async (category) => ({
+    category,
+    products: await toProductCards(
+      (await getProducts(category.slug)).slice(0, PREVIEW_COUNT),
+    ),
+  })),
+);
+const isEmpty = sections.every(({ products }) => products.length === 0);
+---
+
+<SiteLayout
+  title="Loja"
+  description="Tablaturas, backing tracks e presets de Allan Somensi para o seu estudo de guitarra e violão."
+>
+  <StorePageHeader
+    active="/loja"
+    description="Tablaturas, backing tracks e presets. Depois da compra, o link para download chega no seu e-mail."
+  >
+    <span slot="title" class="accent">
+      Loja
+    </span>
+  </StorePageHeader>
+
+  <div class="shell py-4 lg:py-8">
+    {isEmpty ? (
+      <div class="py-16">
+        <EmptyState />
+      </div>
+    ) : (
+      sections.map(({ category, products }, i) => (
+        <ProductSection
+          index={String(i + 1).padStart(2, "0")}
+          title={category.label}
+          description={category.description}
+          products={products}
+          viewMoreLink={category.href}
+        />
+      ))
+    )}
+  </div>
+</SiteLayout>

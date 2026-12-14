@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://allansomensi.com.br/sitemap-index.xml

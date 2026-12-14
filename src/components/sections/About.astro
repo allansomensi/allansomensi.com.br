@@ -1,0 +1,79 @@
+---
+import { Picture } from "astro:assets";
+import photo from "@/assets/images/sobre.webp";
+import Logo from "@/components/icons/Logo.astro";
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+import { site } from "@/lib/site";
+---
+
+<section
+  id="sobre"
+  class="section-y bg-surface-0 border-line relative w-full overflow-hidden border-y"
+>
+  {/* No mobile: título → foto → texto. No desktop: foto à esquerda. */}
+  <div class="shell grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-x-20 lg:gap-y-8">
+    <SectionHeading
+      class="reveal lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:self-end"
+      index="03"
+      eyebrow="Quem sou eu"
+    >
+      <Fragment slot="title">
+        Sobre <span class="accent">mim</span>
+      </Fragment>
+    </SectionHeading>
+
+    <div class="reveal relative mx-auto w-full max-w-sm lg:col-span-5 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:max-w-none lg:self-center">
+      <div class="border-primary/30 absolute -inset-3 hidden translate-x-3 translate-y-3 rounded-3xl border lg:block"></div>
+      <div class="border-line bg-surface-1 relative aspect-4/5 overflow-hidden rounded-3xl border">
+        <Picture
+          src={photo}
+          alt="Allan Somensi tocando guitarra no palco"
+          formats={["avif"]}
+          fallbackFormat="webp"
+          width={900}
+          height={1125}
+          widths={[384, 640, 768, 900]}
+          sizes="(max-width: 1024px) 384px, 40vw"
+          quality={75}
+          class="absolute inset-0 size-full object-cover text-transparent"
+        />
+        <div class="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-black/80 to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 flex items-end justify-between p-5 sm:p-6">
+          <div>
+            <p class="font-semibold tracking-tight">{site.name}</p>
+            <p class="text-foreground/60 font-mono text-[0.65rem] tracking-[0.15em] uppercase">
+              {site.location}
+            </p>
+          </div>
+          <Logo class="text-primary h-6 w-auto" />
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal text-muted-foreground space-y-5 text-base leading-relaxed sm:text-lg lg:col-span-7 lg:col-start-6 lg:row-start-2">
+      <p>
+        Há mais de sete anos estudo música, focado no estudo de{" "}
+        <strong class="text-foreground font-medium">guitarra e violão</strong>.
+        Na guitarra, fui muito influenciado por mestres como{" "}
+        <em class="text-foreground/90">Edu Ardanuy</em>,{" "}
+        <em class="text-foreground/90">Kiko Loureiro</em>,{" "}
+        <em class="text-foreground/90">Andy Timmons</em> e{" "}
+        <em class="text-foreground/90">Greg Howe</em>. No violão, minha paixão é
+        a música brasileira, especialmente a obra de gigantes como{" "}
+        <em class="text-foreground/90">Raphael Rabello</em>,{" "}
+        <em class="text-foreground/90">Tom Jobim</em>,{" "}
+        <em class="text-foreground/90">João Bosco</em> e{" "}
+        <em class="text-foreground/90">Yamandu Costa</em>.
+      </p>
+      <p>
+        Minha formação reflete essa dualidade. Aprendi com músicos renomados
+        como <em class="text-foreground/90">Mozart Mello</em> e{" "}
+        <em class="text-foreground/90">Kiko Loureiro</em>, além de estudar{" "}
+        <strong class="text-foreground font-medium">violão de 7 cordas</strong>{" "}
+        com <em class="text-foreground/90">Giovani Pinceta</em>, referência no
+        Rio Grande do Sul. O som que busco é a mistura do Rock com música
+        brasileira — um aprendizado infinito que sigo com estudo e dedicação.
+      </p>
+    </div>
+  </div>
+</section>

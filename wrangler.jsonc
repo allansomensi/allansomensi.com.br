@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "allansomensi",
+  "compatibility_date": "2026-12-01",
+  // Site 100% estático: o Worker só serve os arquivos de ./dist (sem código de servidor).
+  "assets": {
+    "directory": "./dist",
+    // /loja/ → /loja (igual ao site atual) e /loja → loja.html
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page",
+  },
+  // Publica em <name>.<subdominio>.workers.dev para validação.
+  // O domínio próprio é ligado depois, manualmente (ver README).
+  "workers_dev": true,
+  "preview_urls": true,
+}

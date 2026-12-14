@@ -1,0 +1,22 @@
+---
+interface Props {
+  title: string;
+  updatedAt: string;
+}
+
+const { title, updatedAt } = Astro.props;
+---
+
+<article class="shell pt-36 pb-24 lg:pt-44">
+  <div class="mx-auto max-w-2xl">
+    <p class="eyebrow">Institucional</p>
+    <h1 class="display mt-6 text-4xl sm:text-5xl">{title}</h1>
+    <p class="text-subtle mt-4 font-mono text-xs">
+      Última atualização: {updatedAt}
+    </p>
+    <div class="hairline my-10"></div>
+    <div class="prose-site">
+      <slot />
+    </div>
+  </div>
+</article>

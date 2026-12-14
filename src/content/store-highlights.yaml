@@ -1,0 +1,25 @@
+# Cards da seção "Loja" na home, na ordem em que aparecem.
+
+- id: backing-tracks
+  title: Backing Tracks
+  description: Faixas em alta qualidade para tocar junto.
+  image: ../assets/images/loja/backing-tracks.webp
+  alt: Backing tracks
+  href: /loja/backing-tracks
+  tags: [".mp3", ".wav"]
+
+- id: presets
+  title: Presets
+  description: Timbres prontos para usar na sua pedaleira digital.
+  image: ../assets/images/loja/presets.webp
+  alt: Presets
+  href: /loja/presets
+  tags: [Fractal FM3]
+
+- id: tablaturas
+  title: Tablaturas
+  description: Transcrições, arranjos e exercícios para acelerar seus estudos.
+  image: ../assets/images/loja/tablaturas.webp
+  alt: Tablaturas
+  href: /loja/tablaturas
+  tags: [".pdf", ".gpx"]

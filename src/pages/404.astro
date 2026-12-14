@@ -1,0 +1,45 @@
+---
+import { ArrowLeft } from "@lucide/astro";
+import Logo from "@/components/icons/Logo.astro";
+import ActionLink from "@/components/ui/ActionLink.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Página não encontrada" noindex>
+  <main class="relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-5 text-center">
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_45%,oklch(0.8_0.145_74/0.14),transparent_70%)]"></div>
+
+    <a
+      href="/"
+      aria-label="Início"
+      class="hover:text-primary absolute top-8 transition-colors"
+    >
+      <Logo class="h-8 w-auto" />
+    </a>
+
+    <div class="relative">
+      <p class="eyebrow">Erro 404</p>
+      <p
+        class="display text-foreground/[0.06] mt-4 text-[clamp(7rem,28vw,16rem)] leading-none select-none"
+        aria-hidden="true"
+      >
+        404
+      </p>
+      <h1 class="display -mt-[0.5em] text-4xl sm:text-5xl">
+        Página <span class="accent">não encontrada</span>
+      </h1>
+      <p class="text-muted-foreground mx-auto mt-5 max-w-sm">
+        A página que você está procurando não existe ou foi movida.
+      </p>
+      <div class="mt-10 flex flex-wrap justify-center gap-3">
+        <ActionLink href="/">
+          <ArrowLeft />
+          Voltar ao início
+        </ActionLink>
+        <ActionLink href="/loja" variant="secondary">
+          Ver a loja
+        </ActionLink>
+      </div>
+    </div>
+  </main>
+</BaseLayout>
