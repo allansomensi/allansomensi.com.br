@@ -153,8 +153,9 @@ Registro.br). O domínio é ligado ao Worker pelo próprio deploy: ele está dec
 
 - **CSP** gerada pelo Astro no build (`security.csp` em `astro.config.mjs`), com hash
   de cada script. Tudo é servido pelo próprio domínio; a única origem externa
-  liberada é a do Cloudflare Web Analytics (script em `static.cloudflareinsights.com`,
-  envio para `cloudflareinsights.com`), que a Cloudflare injeta nas páginas.
+  liberada é o script do Cloudflare Web Analytics (`static.cloudflareinsights.com`),
+  que a Cloudflare injeta nas páginas. As métricas são enviadas para o próprio
+  domínio (`/cdn-cgi/rum`).
 - **Cabeçalhos** em `public/_headers`: HSTS, `X-Frame-Options`, `nosniff`,
   `Referrer-Policy` e `Permissions-Policy`. Arquivos em `/_astro/*` têm nome com hash
   e cache imutável de 1 ano.

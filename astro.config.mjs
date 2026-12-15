@@ -28,15 +28,15 @@ export default defineConfig({
         "default-src 'self'",
         "img-src 'self' data:",
         "font-src 'self'",
-        "connect-src 'self' https://cloudflareinsights.com",
+        "connect-src 'self'",
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",
         "upgrade-insecure-requests",
       ],
       // Scripts: arquivos do site + hashes gerados pelo Astro + o beacon do
-      // Cloudflare Web Analytics, que a Cloudflare injeta e que envia as métricas
-      // para cloudflareinsights.com (ver connect-src).
+      // Cloudflare Web Analytics, que a Cloudflare injeta nas páginas. As métricas
+      // vão para o próprio domínio (/cdn-cgi/rum), então o connect-src não muda.
       scriptDirective: {
         resources: ["'self'", "https://static.cloudflareinsights.com"],
       },
