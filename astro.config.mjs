@@ -28,14 +28,19 @@ export default defineConfig({
         "default-src 'self'",
         "img-src 'self' data:",
         "font-src 'self'",
-        "connect-src 'self'",
+        "connect-src 'self' https://cloudflareinsights.com",
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",
         "upgrade-insecure-requests",
       ],
-      // Estilos inline (atributos `style` do React/Radix) são permitidos;
-      // scripts ficam restritos aos arquivos do site + hashes gerados pelo Astro.
+      // Scripts: arquivos do site + hashes gerados pelo Astro + o beacon do
+      // Cloudflare Web Analytics, que a Cloudflare injeta e que envia as métricas
+      // para cloudflareinsights.com (ver connect-src).
+      scriptDirective: {
+        resources: ["'self'", "https://static.cloudflareinsights.com"],
+      },
+      // Estilos inline (atributos `style` do React/Radix) são permitidos.
       styleDirective: { resources: ["'self'", "'unsafe-inline'"] },
     },
   },
