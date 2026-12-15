@@ -109,8 +109,8 @@ ligada a este repositório:
   mexer na produção. A URL aparece no painel e no commit/PR do GitHub.
 
 Os logs ficam em _Workers & Pages_ → _allansomensi_ → _Deployments_. O workflow
-`.github/workflows/ci.yml` continua rodando lint e build em pull requests e nas
-outras branches.
+`.github/workflows/ci.yml` roda lint e build em pull requests e em todo push na
+`main`.
 
 O site não tem segredos: nenhuma credencial fica no código nem no GitHub.
 
