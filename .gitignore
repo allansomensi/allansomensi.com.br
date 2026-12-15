@@ -23,12 +23,6 @@ npm-debug.log*
 
 # env
 .env*
-!.env.example
-
-# legado (Next.js)
-legacy-next/.next/
-legacy-next/next-env.d.ts
-.vercel
 
 # Relatórios do teste visual (scripts/visual-parity.mjs)
 parity-report/

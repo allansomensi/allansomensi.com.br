@@ -1,6 +1,5 @@
 dist
 .astro
 .wrangler
-legacy-next
 pnpm-lock.yaml
 public/wa-qrcode.svg

@@ -1,4 +1,4 @@
-/* Escaneia apenas src/ — o código legado (legacy-next/) fica de fora. */
+/* Classes do Tailwind vêm só de src/ (README, scripts etc. ficam fora da varredura). */
 @import "tailwindcss" source("../");
 @import "tw-animate-css";
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Teste de regressão visual entre duas versões do site (ex.: produção × preview no
- * workers.dev). Foi a ferramenta usada para validar a migração Next → Astro.
+ * Teste de regressão visual entre duas versões do site (ex.: produção × uma
+ * versão local antes do deploy).
  *
  * Tira screenshots de página inteira de todas as rotas em 1440, 768 e 390 px nas duas
  * URLs, gera um diff pixel a pixel e escreve um relatório em Markdown.

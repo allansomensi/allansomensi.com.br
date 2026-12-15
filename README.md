@@ -166,7 +166,7 @@ Registro.br). O domínio é ligado ao Worker pelo próprio deploy: ele está dec
 
 `scripts/visual-parity.mjs` tira screenshots de todas as rotas em 1440, 768 e 390 px
 de duas URLs e gera um relatório com o diff pixel a pixel em `parity-report/`. Serve,
-por exemplo, para comparar produção com o preview antes de trocar o domínio:
+por exemplo, para comparar a produção com uma mudança visual antes de publicá-la:
 
 ```bash
 pnpm exec playwright install chromium
