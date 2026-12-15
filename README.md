@@ -158,6 +158,10 @@ Registro.br). O domínio é ligado ao Worker pelo próprio deploy: ele está dec
   `Referrer-Policy` e `Permissions-Policy`. Arquivos em `/_astro/*` têm nome com hash
   e cache imutável de 1 ano.
 - **Redirecionamentos** em `public/_redirects`.
+- **`security.txt`** em `public/.well-known/security.txt` diz como relatar uma falha
+  no site. O campo `Expires` vale por no máximo 1 ano: **atualize a data todo
+  dezembro** (a próxima vence em 15/12/2027). Se o e-mail de contato mudar em
+  `src/lib/site.ts`, mude aqui também.
 - **Dependências**: o pnpm só instala versões publicadas há mais de 24 h
   (`minimumReleaseAge`) e só roda scripts de instalação dos pacotes listados em
   `pnpm-workspace.yaml`.

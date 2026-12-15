@@ -1,0 +1,5 @@
+# Como relatar uma vulnerabilidade neste site (RFC 9116).
+Contact: mailto:allansomensimusico@proton.me
+Expires: 2027-12-15T03:00:00Z
+Preferred-Languages: pt, en
+Canonical: https://allansomensi.com.br/.well-known/security.txt
