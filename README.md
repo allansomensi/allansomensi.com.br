@@ -101,42 +101,47 @@ modal de compra. A loja mostra os produtos do mais recente para o mais antigo
 
 ## Deploy
 
-O workflow `.github/workflows/deploy.yml` faz build e deploy na Cloudflare a cada push
-na `main` e também pode ser disparado à mão na aba **Actions** (`workflow_dispatch`).
-O workflow `.github/workflows/ci.yml` roda lint e build em pull requests e pushes nas
+O deploy é feito pela integração Git da própria Cloudflare (**Workers Builds**),
+ligada a este repositório:
+
+- **push na `main`**: build e deploy em produção (`allansomensi.com.br`);
+- **push em outra branch**: build e uma versão de preview, com URL própria, sem
+  mexer na produção. A URL aparece no painel e no commit/PR do GitHub.
+
+Os logs ficam em _Workers & Pages_ → _allansomensi_ → _Deployments_. O workflow
+`.github/workflows/ci.yml` continua rodando lint e build em pull requests e nas
 outras branches.
 
-O único segredo do projeto é a credencial de deploy da Cloudflare, guardada como
-**secret** do GitHub e nunca no código. O site em si não tem segredos.
+O site não tem segredos: nenhuma credencial fica no código nem no GitHub.
 
-### Configuração inicial na Cloudflare (uma vez só)
+### Configuração do Workers Builds (uma vez só)
 
-1. **Conta e Account ID.** Entre no [painel da Cloudflare](https://dash.cloudflare.com).
-   O **Account ID** aparece em _Workers & Pages_ → _Overview_, na coluna da direita.
-   Também dá para ver com `pnpm exec wrangler whoami`.
-2. **API Token.** Em _My Profile_ → _API Tokens_ → _Create Token_, use o modelo
-   **Edit Cloudflare Workers**. Em _Account Resources_, escolha a sua conta; em
-   _Zone Resources_, _All zones_ (ou só a zona do domínio, depois que ela existir).
-   Copie o token: ele só aparece uma vez.
-3. **GitHub: secrets.** No repositório, _Settings_ → _Secrets and variables_ →
-   _Actions_ → _New repository secret_:
-   - `CLOUDFLARE_API_TOKEN`: o token do passo 2;
-   - `CLOUDFLARE_ACCOUNT_ID`: o ID do passo 1.
-4. **Primeiro deploy.** Na aba _Actions_ → _Deploy_ → _Run workflow_. Quando a branch
-   estiver na `main`, todo push já faz isso sozinho. Para fazer pela sua máquina:
+Em _Workers & Pages_ → _allansomensi_ → _Settings_ → _Build_ → _Connect_, escolha
+o repositório e preencha:
 
-   ```bash
-   pnpm exec wrangler login
-   ```
+| Campo                                | Valor                                |
+| ------------------------------------ | ------------------------------------ |
+| Branch de produção                   | `main`                               |
+| Comando da build                     | `pnpm run build`                     |
+| Comando de implantação               | `pnpm exec wrangler deploy`          |
+| Builds de branches não produtivas    | ativado                              |
+| Comando de preview (outras branches) | `pnpm exec wrangler versions upload` |
+| Diretório raiz                       | `/`                                  |
 
-   ```bash
-   pnpm deploy
-   ```
+O nome do Worker no painel precisa ser o mesmo do campo `name` do `wrangler.jsonc`
+(`allansomensi`). O Node segue o `.node-version`. Se o log do build mostrar uma
+versão do pnpm diferente da do campo `packageManager` do `package.json`, fixe-a com a
+variável de build `PNPM_VERSION` (_Settings_ → _Build_ → _Variables and secrets_).
 
-5. **Validar no workers.dev.** O site sobe em
-   `https://allansomensi.<seu-subdominio>.workers.dev` (o subdomínio aparece em
-   _Workers & Pages_ → _allansomensi_). Confira as páginas, o `/sitemap-index.xml`
-   e o `/robots.txt`.
+Para publicar pela sua máquina, sem passar pelo Git:
+
+```bash
+pnpm exec wrangler login
+```
+
+```bash
+pnpm deploy
+```
 
 ### Domínio e DNS
 
